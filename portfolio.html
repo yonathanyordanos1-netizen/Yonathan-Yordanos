@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yonathan Yordanos — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0b0f1a;
+  --navy2: #111827;
+  --navy3: #1a2235;
+  --panel: #141c2e;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --white: #f4f3ef;
+  --white2: #d5d3cc;
+  --muted: #7a8098;
+  --muted2: #4a5168;
+  --green: #2ecc71;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  height: 68px;
+  background: rgba(11,15,26,0.93);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+.nav-links a.active { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  font-weight: 600 !important;
+}
+
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+.nav-cta.active { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding-top: 68px;
+  animation: pageIn 0.4s ease both;
+}
+
+.page.active { display: block; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.gold-rule::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+
+.gold-rule span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.display-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.display-heading em { font-style: italic; color: var(--gold); }
+
+.page-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.page-heading em { font-style: italic; color: var(--gold); }
+
+/* ── HOME ── */
+.home-hero {
+  min-height: calc(100vh - 68px);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.hero-left { padding: 4rem 0; }
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+.availability-pill::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 300;
+  max-width: 460px;
+  margin-top: 1.75rem;
+  margin-bottom: 3rem;
+  line-height: 1.85;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white2);
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: var(--white); transform: translateY(-2px); }
+
+.stat-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.stat-panel-header {
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-panel-title {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.status-badge {
+  background: rgba(46,204,113,0.12);
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-cell { padding: 1.5rem 1.75rem; }
+.stat-cell:first-child { border-right: 1px solid var(--border); }
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 300; }
+
+.tech-stack { padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--border); }
+
+.tech-stack-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 0.85rem;
+}
+
+.tech-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.tech-pill {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--white2);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+}
+
+.location-bar {
+  padding: 1rem 1.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.services-strip {
+  border-top: 1px solid var(--border);
+  padding: 5rem 0;
+}
+
+.services-strip .container {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.services-label-col p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-top: 1rem;
+  max-width: 220px;
+}
+
+.services-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.service-item {
+  background: var(--panel);
+  padding: 1.75rem 1.5rem;
+  transition: background 0.2s;
+}
+
+.service-item:hover { background: var(--navy3); }
+.service-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+
+.service-name {
+  font-weight: 500;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+  color: var(--white);
+}
+
+.service-desc { font-size: 0.8rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* ── ABOUT ── */
+.about-layout {
+  padding: 5rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-sticky { position: sticky; top: 90px; }
+
+.about-initials-block {
+  width: 90px; height: 90px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.about-initials {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.about-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.about-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+
+.about-detail-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.about-detail-list li { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.85rem; }
+
+.detail-key {
+  color: var(--muted2);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 65px;
+}
+
+.detail-val { color: var(--white2); }
+
+.about-content .section-block { margin-bottom: 2.5rem; }
+
+.about-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.85rem;
+}
+
+.about-content p {
+  font-size: 0.93rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.85;
+  margin-bottom: 0.85rem;
+}
+
+.about-content p strong { color: var(--white2); font-weight: 500; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.skill-row { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.skill-name {
+  font-size: 0.8rem;
+  color: var(--white2);
+  display: flex;
+  justify-content: space-between;
+}
+
+.skill-name span { color: var(--muted); }
+
+.skill-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 999px;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.value-item {
+  background: var(--panel);
+  padding: 1rem 1.25rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.value-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  min-width: 24px;
+  padding-top: 2px;
+}
+
+.value-text strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.15rem;
+}
+
+.value-text p { font-size: 0.8rem !important; margin: 0 !important; }
+
+/* ── WORK ── */
+.work-header {
+  padding: 5rem 0 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.work-filter { display: flex; gap: 0.4rem; }
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold-dim);
+  border-color: rgba(201,168,76,0.3);
+  color: var(--gold);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.project-row {
+  background: var(--panel);
+  padding: 2rem 2.25rem;
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-row:hover { background: var(--navy3); }
+
+.project-row-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  color: var(--muted2);
+  margin-bottom: 0.35rem;
+}
+
+.project-row-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.project-row-desc { font-size: 0.82rem; color: var(--muted); font-weight: 300; }
+
+.project-row-type {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-row-stack { font-size: 0.78rem; color: var(--muted); }
+
+.project-row-arrow {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.project-row:hover .project-row-arrow {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: rotate(45deg);
+}
+
+.add-project-card {
+  border: 1px dashed var(--border2);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted2);
+  font-size: 0.85rem;
+  margin-bottom: 5rem;
+}
+
+.add-project-card strong { display: block; color: var(--muted); margin-bottom: 0.25rem; font-weight: 500; }
+
+/* ── CONTACT ── */
+.contact-layout {
+  padding: 5rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: start;
+  min-height: calc(100vh - 68px);
+}
+
+.contact-left p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.8;
+  margin: 1.25rem 0 2rem;
+  max-width: 360px;
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.channel-row {
+  background: var(--panel);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s;
+}
+
+.channel-row:hover { background: var(--navy3); }
+
+.channel-icon-wrap {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.channel-type {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 0.1rem;
+}
+
+.channel-value { font-size: 0.88rem; color: var(--white2); }
+
+.channel-arrow {
+  margin-left: auto;
+  color: var(--muted2);
+  font-size: 0.85rem;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.channel-row:hover .channel-arrow { color: var(--gold); transform: translateX(3px); }
+
+.contact-form-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  position: sticky;
+  top: 90px;
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--white);
+}
+
+.form-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; }
+
+.form-group { margin-bottom: 1.2rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus { border-color: rgba(201,168,76,0.4); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--muted2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-submit {
+  width: 100%;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover { background: var(--gold-light); }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--muted2);
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.footer-logo span { color: var(--gold); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  background: var(--panel);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--white);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links a { padding: 0.4rem 0.65rem; font-size: 0.75rem; }
+  .container { padding: 0 1.5rem; }
+  .home-hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 3rem 0 2rem; }
+  .services-strip .container { grid-template-columns: 1fr; gap: 2rem; }
+  .services-items { grid-template-columns: 1fr; }
+  .about-layout { grid-template-columns: 1fr; }
+  .about-sticky { position: static; }
+  .project-row { grid-template-columns: 1fr auto; }
+  .project-row-type, .project-row-stack { display: none; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-form-panel { position: static; }
+  .site-footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  .work-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .display-heading { font-size: clamp(2.5rem, 6vw, 4rem); }
+  .page-heading { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+  .hero-sub { font-size: 0.95rem; }
+  .btn-gold, .btn-ghost { padding: 0.75rem 1.5rem; font-size: 0.8rem; }
+  .stat-panel { padding: 1.25rem 1.5rem; }
+  .services-item { padding: 1.5rem; }
+  .about-content { padding: 2rem 0; }
+  .skill-item { padding: 1rem; }
+  .project-row { padding: 1.5rem 1.75rem; }
+  .contact-channels { gap: 0.5rem; }
+  .channel-row { padding: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+  nav { padding: 0 1rem; height: 60px; }
+  .nav-logo { font-size: 1.2rem; }
+  .nav-links { gap: 0.15rem; }
+  .nav-links a { padding: 0.35rem 0.5rem; font-size: 0.7rem; }
+  .container { padding: 0 1rem; }
+  .hero-left { padding: 2rem 0 1.5rem; }
+  .display-heading { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+  .page-heading { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; }
+  .hero-sub { font-size: 0.9rem; line-height: 1.7; margin-bottom: 2rem; }
+  .btn-gold, .btn-ghost { padding: 0.7rem 1.25rem; font-size: 0.75rem; width: 100%; text-align: center; }
+  .hero-actions { flex-direction: column; gap: 0.75rem; }
+  .availability-pill { font-size: 0.7rem; padding: 0.35rem 0.8rem; margin-bottom: 1.5rem; }
+  .gold-rule { margin-bottom: 1rem; }
+  .gold-rule::before { width: 24px; }
+  .stat-panel { padding: 1rem; margin-bottom: 1rem; }
+  .stat-label { font-size: 0.75rem; }
+  .stat-value { font-size: 1.5rem; }
+  .services-strip .container { gap: 1.5rem; }
+  .services-item { padding: 1.25rem; }
+  .services-item-icon { width: 48px; height: 48px; }
+  .services-item h3 { font-size: 1.1rem; }
+  .about-layout { gap: 2rem; }
+  .about-content { padding: 1.5rem 0; }
+  .about-content p { font-size: 0.95rem; }
+  .skill-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .skill-item { padding: 0.875rem; }
+  .skill-name { font-size: 0.9rem; }
+  .skill-level { font-size: 0.8rem; }
+  .work-filter { gap: 0.3rem; flex-wrap: wrap; }
+  .filter-btn { padding: 0.4rem 0.75rem; font-size: 0.75rem; }
+  .project-row { padding: 1.25rem 1.5rem; gap: 1.5rem; }
+  .project-row-name { font-size: 1.3rem; }
+  .project-row-desc { font-size: 0.75rem; }
+  .contact-left { padding: 1rem 0; }
+  .contact-channels { gap: 0.25rem; }
+  .channel-row { padding: 0.875rem; }
+  .channel-icon-wrap { width: 40px; height: 40px; font-size: 1rem; }
+  .channel-type { font-size: 0.8rem; }
+  .channel-value { font-size: 0.85rem; }
+  .contact-form-panel { padding: 1.5rem; }
+  .form-title { font-size: 1.1rem; }
+  .form-group label { font-size: 0.85rem; }
+  .form-input, .form-textarea { font-size: 0.9rem; }
+  .site-footer { padding: 1.25rem 1rem; font-size: 0.8rem; }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .btn-gold, .btn-ghost { min-height: 44px; }
+  .channel-row { min-height: 48px; }
+  .nav-links a { min-height: 36px; display: flex; align-items: center; }
+  .filter-btn { min-height: 36px; display: flex; align-items: center; justify-content: center; }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .container { padding: 0 0.75rem; }
+  nav { padding: 0 0.75rem; }
+  .display-heading { font-size: 1.8rem; }
+  .page-heading { font-size: 1.4rem; }
+  .hero-sub { font-size: 0.85rem; }
+  .btn-gold, .btn-ghost { padding: 0.65rem 1rem; font-size: 0.7rem; }
+  .stat-value { font-size: 1.3rem; }
+  .project-row-name { font-size: 1.2rem; }
+  .channel-row { padding: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">Y<span>.</span>Yordanos</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+    <li><a onclick="showPage('work')" id="nav-work">Work</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="page-home">
+  <div class="container">
+    <div class="home-hero">
+      <div class="hero-left">
+        <div class="availability-pill">Available for new projects &nbsp;·&nbsp; Addis Ababa, ET</div>
+        <div class="gold-rule"><span>Web Developer</span></div>
+        <h1 class="display-heading">Crafting websites<br>for <em>local businesses</em><br>that grow.</h1>
+        <p class="hero-sub">I'm Yonathan — a 15-year-old self-taught developer from Addis Ababa. I build professional, fast, and modern websites for barbershops, cafés, and service businesses across the city.</p>
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="showPage('work')">View My Work</button>
+          <button class="btn-ghost" onclick="showPage('contact')">Get In Touch</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-panel">
+          <div class="stat-panel-header">
+            <span class="stat-panel-title">Developer Profile</span>
+            <span class="status-badge">Open to work</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Projects delivered</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num">15</div>
+              <div class="stat-label">Years old & building</div>
+            </div>
+          </div>
+          <div class="tech-stack">
+            <div class="tech-stack-label">Tech Stack</div>
+            <div class="tech-pills">
+              <span class="tech-pill">HTML</span>
+              <span class="tech-pill">CSS</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">Responsive</span>
+            </div>
+          </div>
+          <div class="location-bar">📍 Addis Ababa, Ethiopia · UTC+3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-strip">
+    <div class="container">
+      <div class="services-label-col">
+        <div class="gold-rule"><span>Services</span></div>
+        <h2 class="page-heading" style="font-size:1.9rem;">What I<br><em>build</em></h2>
+        <p>Websites tailored to local businesses that need a real online presence.</p>
+      </div>
+      <div class="services-items">
+        <div class="service-item">
+          <div class="service-icon">✂️</div>
+          <div class="service-name">Barbershop Sites</div>
+          <div class="service-desc">Services, gallery, pricing, and booking info — all in one clean page.</div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">☕</div>
+          <div class="service-name">Café & Restaurant</div>
+          <div class="service-desc">Beautiful menu pages, atmosphere photos, and location maps.</div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🏪</div>
+          <div class="service-name">Service Providers</div>
+          <div class="service-desc">Landing pages that convert visitors into customers with clear CTAs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="page" id="page-about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-sticky">
+        <div class="about-initials-block"><span class="about-initials">YY</span></div>
+        <div class="about-name">Yonathan Yordanos</div>
+        <div class="about-tagline">Web Developer · Addis Ababa</div>
+        <ul class="about-detail-list">
+          <li><span class="detail-key">Age</span><span class="detail-val">15 years</span></li>
+          <li><span class="detail-key">Based</span><span class="detail-val">Addis Ababa, Ethiopia</span></li>
+          <li><span class="detail-key">Focus</span><span class="detail-val">Local business websites</span></li>
+          <li><span class="detail-key">Stack</span><span class="detail-val">HTML · CSS · JS · React</span></li>
+          <li><span class="detail-key">Status</span><span class="detail-val" style="color:var(--green)">Available</span></li>
+        </ul>
+      </div>
+
+      <div class="about-content">
+        <div class="gold-rule" style="margin-top:0;"><span>My story</span></div>
+
+        <div class="section-block">
+          <h3>Who I am</h3>
+          <p>I'm <strong>Yonathan Yordanos</strong>, a 15-year-old self-taught web developer from Addis Ababa, Ethiopia. I started coding because I noticed a real gap — many amazing local businesses around my city had no online presence, and I knew I could help change that.</p>
+          <p>I've spent the last year building real websites for real businesses, learning everything from online resources, practice, and hands-on projects. Every site I build is a chance to sharpen my skills and deliver something genuinely useful.</p>
+        </div>
+
+        <div class="section-block">
+          <h3>Skills & tools</h3>
+          <div class="skills-grid">
+            <div class="skill-row">
+              <div class="skill-name">HTML & CSS <span>Advanced</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">JavaScript <span>Intermediate</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">React <span>Intermediate</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">Responsive Design <span>Advanced</span></div>
+              <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3>How I work</h3>
+          <div class="values-list">
+            <div class="value-item">
+              <div class="value-num">01</div>
+              <div class="value-text">
+                <strong>Clean code, every time</strong>
+                <p>I write structured, readable code that's easy to maintain and build on.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-num">02</div>
+              <div class="value-text">
+                <strong>Mobile-first approach</strong>
+                <p>Every site looks great on phones, tablets, and desktops — because that's where your customers are.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-num">03</div>
+              <div class="value-text">
+                <strong>Business-focused design</strong>
+                <p>I don't just make things look nice — I design with the goal of helping your business get more customers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WORK ═══ -->
+<div class="page" id="page-work">
+  <div class="container">
+    <div class="work-header">
+      <div>
+        <div class="gold-rule"><span>Portfolio</span></div>
+        <h1 class="page-heading">Selected <em>work</em></h1>
+      </div>
+      <div class="work-filter">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Barbershop</button>
+        <button class="filter-btn">Café</button>
+        <button class="filter-btn">Service</button>
+      </div>
+    </div>
+
+    <div class="projects-list">
+      <a class="project-row" href="#">
+        <div>
+          <div class="project-row-num">01</div>
+          <div class="project-row-name">Jon BarberShop</div>
+          <div class="project-row-desc">A sleek, modern website for Jon BarberShop in Addis Ababa — services, gallery, and booking info.</div>
+        </div>
+        <div class="project-row-type">Barbershop</div>
+        <div class="project-row-stack">HTML · CSS · JS</div>
+        <div class="project-row-arrow">↗</div>
+      </a>
+      <a class="project-row" href="#">
+        <div>
+          <div class="project-row-num">02</div>
+          <div class="project-row-name">Rohoboth Poultry Shop Website</div>
+          <div class="project-row-desc">A modern website for a poultry shop — products, gallery, and location details.</div>
+        </div>
+        <div class="project-row-type">Shop Website</div>
+        <div class="project-row-stack">React · CSS</div>
+        <div class="project-row-arrow">↗</div>
+      </a>
+      <a class="project-row" href="#">
+        <div>
+          <div class="project-row-num">03</div>
+          <div class="project-row-name">Yared Tadesse Personal Website</div>
+          <div class="project-row-desc">A personal website for Yared Tadesse, showcasing his skills and experience from being a freelancer to The CO-founder of Mereb Technologies.</div>
+        </div>
+        <div class="project-row-type">Showcase</div>
+        <div class="project-row-stack">HTML · CSS · JS</div>
+        <div class="project-row-arrow">↗</div>
+      </a>
+    </div>
+
+    <div class="add-project-card">
+      <strong>More projects coming soon</strong>
+      Tell me your real project names and descriptions — I'll update these cards instantly.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="gold-rule"><span>Contact</span></div>
+        <h1 class="page-heading">Let's work<br><em>together</em></h1>
+        <p>Have a business in Addis Ababa that needs a website? I'm available for new projects. Reach out and let's talk about what you need.</p>
+
+        <div class="contact-channels">
+          <a href="https://wa.me/251997409105" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <div class="channel-icon-wrap">💬</div>
+            <div class="channel-info">
+              <div class="channel-type">WhatsApp</div>
+              <div class="channel-value">+251 99 740 9105</div>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="https://instagram.com/yonathan.yordanos" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <div class="channel-icon-wrap">📸</div>
+            <div class="channel-info">
+              <div class="channel-type">Instagram</div>
+              <div class="channel-value">@yonathan.yordanos</div>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="mailto:your@email.com" class="channel-row">
+            <div class="channel-icon-wrap">✉️</div>
+            <div class="channel-info">
+              <div class="channel-type">Email</div>
+              <div class="channel-value">yonathanszn@gmail.com</div>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+          <a href="tel:+25199749105" target="_blank" rel="noopener noreferrer" class="channel-row">
+            <div class="channel-icon-wrap">📞</div>
+            <div class="channel-info">
+              <div class="channel-type">Phone</div>
+              <div class="channel-value">+251 99 749 105</div>
+            </div>
+            <span class="channel-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-panel">
+        <div class="form-title">Send a message</div>
+        <div class="form-subtitle">I'll get back to you as soon as possible.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Your name</label>
+            <input type="text" class="form-input" placeholder="Abebe Girma">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business name</label>
+            <input type="text" class="form-input" placeholder="My Café">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email or Phone</label>
+          <input type="text" class="form-input" placeholder="email or +251...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">What do you need?</label>
+          <textarea class="form-textarea" placeholder="Tell me about your business and the website you're looking for..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">Y<span>.</span>Yordanos</div>
+  <div>© 2025 Yonathan Yordanos · Addis Ababa, Ethiopia</div>
+  <div>HTML · CSS · React</div>
+</footer>
+
+<div class="toast" id="toast">✓ Message sent — I'll be in touch soon!</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  const navLink = document.getElementById('nav-' + id);
+  if (page) page.classList.add('active');
+  if (navLink) navLink.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+function handleSubmit() {
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
